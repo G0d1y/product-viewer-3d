@@ -1,0 +1,35 @@
+{
+  "name": "product-viewer-3d",
+  "version": "0.1.0",
+  "description": "Show a 3D product on any website with one HTML tag",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/product-viewer.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/G0d1y/product-viewer-3d.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc",
+    "test": "playwright test",
+    "models": "node demo/make-models.mjs",
+    "posters": "node demo/make-posters.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "three": "^0.188.0"
+  }
+}

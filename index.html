@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="یک تگ HTML که محصول فروشگاه را سه‌بعدی نشان می‌دهد">
+  <title>نمایشگر سه‌بعدی محصول</title>
+  <style>
+    @font-face { font-family: Vazirmatn; src: url(./demo/vazirmatn.woff2); font-weight: 100 900; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.8 Vazirmatn, Tahoma, sans-serif; background: #e4e0d9; color: #24211d; }
+    h1, h2, p, pre { margin: 0; } h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.35; font-weight: 600; } h2 { font-size: 22px; font-weight: 600; } p { color: #5a534a; }
+    .stage { min-height: 100dvh; display: grid; align-items: center; gap: 24px; padding: 32px clamp(20px, 6vw, 96px); } .stage > div { display: grid; gap: 16px; max-width: 460px; }
+    .stage product-viewer { width: 100%; max-width: 640px; justify-self: center; } @media (min-width: 860px) { .stage { grid-template-columns: 2fr 3fr; } }
+    .more { background: #f6f3ee; display: grid; align-items: center; gap: 32px; padding: 64px clamp(20px, 6vw, 96px); } @media (min-width: 860px) { .more { grid-template-columns: 1fr 1fr; } } .more > div { display: grid; gap: 16px; min-width: 0; }
+    .more product-viewer { border-radius: 16px; width: 100%; max-width: 460px; justify-self: center; }
+    pre { direction: ltr; text-align: left; padding: 20px; border-radius: 12px; background: #24211d; color: #eee8dc; font: 14px/1.9 ui-monospace, Consolas, monospace; white-space: pre-wrap; } pre b { font-weight: 400; color: #8fc7dc; }
+    a { color: inherit; text-underline-offset: 4px; }
+  </style>
+  <script type="module" src="/src/element.ts"></script>
+</head>
+<body>
+  <main>
+    <section class="stage">
+      <div>
+        <h1>مشتری محصول را بچرخاند، بعد بخرد</h1>
+        <p>این ماگ یک عکس نیست. با موس، انگشت یا کلیدهای جهت بچرخانش.</p>
+      </div>
+      <product-viewer src="./demo/mug.glb" poster="./demo/mug.png" alt="ماگ سرامیکی آبی با قهوه" auto-rotate></product-viewer>
+    </section>
+    <section class="more">
+      <product-viewer src="./demo/stool.glb" poster="./demo/stool.png" alt="چهارپایه با نشیمن چوبی و پایه‌ی فلزی" background="#e9e2d6"></product-viewer>
+      <div>
+        <h2>یک تگ، در هر سایتی</h2>
+        <p>اول عکس دیده می‌شود و صفحه سریع باز می‌شود. بخش سه‌بعدی فقط وقتی دانلود می‌شود که محصول نزدیک صفحه‌ی دید باشد.</p>
+        <pre>&lt;<b>product-viewer</b>
+  src="stool.glb"
+  poster="stool.png"
+  alt="چهارپایه‌ی چوبی"&gt;
+&lt;/<b>product-viewer</b>&gt;</pre>
+        <p><a href="https://github.com/G0d1y/product-viewer-3d">کد و راهنما در گیت‌هاب</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
